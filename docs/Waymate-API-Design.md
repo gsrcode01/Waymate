@@ -117,6 +117,17 @@ Store provider reference, result, timestamps, and audit data—not raw ID images
 
 ## 5. Trips and route preview
 
+### Implemented first slice: private trip management
+
+The current API supports owner-only trip management. Phone-verified active accounts may save drafts and publish manifests; government ID verification is still required before connection requests. Published listings are not yet exposed through public discovery.
+
+- `GET /api/v1/trips/mine` — list the signed-in user’s manifests.
+- `POST /api/v1/trips` — create a draft or published manifest.
+- `PATCH /api/v1/trips/{tripId}` — replace editable manifest fields and status; only the owner may update it.
+- `DELETE /api/v1/trips/{tripId}` — delete an owned manifest.
+
+Current fields are broad origin/destination hub labels, departure date and optional local time, date flexibility, travel mode, companionship purpose, up to eight waypoint labels, languages, interests, up to 240 characters of notes, and `draft`, `published`, or `paused` status. The first version deliberately stores no place-provider IDs, coordinates, or route geometry. Origin and destination should be public hubs or broad areas, never home addresses.
+
 ### Create and manage trips
 
 - `POST /api/v1/trips`

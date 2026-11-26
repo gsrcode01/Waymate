@@ -161,6 +161,8 @@ S3 should be private. The API issues short-lived, user-scoped upload URLs and re
 
 A travel listing or local-companion availability listing.
 
+The implemented first slice uses the `trip_listings` collection for traveler route manifests. It stores owner ID, broad origin/destination labels, departure date and optional local time, flexibility, travel mode, companionship purpose, waypoint labels, languages, interests, notes, lifecycle status (`draft`, `published`, or `paused`), and timestamps. It currently stores no place IDs or coordinates while the map provider remains undecided. Published listings are owner-managed only; public discovery is not yet implemented. Local-companion availability will need a separate finalized shape.
+
 ```js
 {
   _id: ObjectId,
